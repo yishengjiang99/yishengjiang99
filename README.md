@@ -86,6 +86,14 @@ Read: [18 minutes to 10 seconds](https://grepawk.com/blog/webassembly-video-expo
 
 The AI camera that sets shutter, ISO, and focus for you. Auto Optimize runs a sense → reason → apply → verify loop on the live viewfinder: on-device Vision reads the scene, a recipe scorer picks a field technique, and the app writes shutter, ISO, EV, white balance and focus to the real camera dials. It is not a filter — you still press the shutter. The first pass stays on the phone: no pixels leave the device.
 
+ProTune 2.0 is in testing on TestFlight now:
+
+- **Subject-motion shutter floor.** Shutter speed is capped by how fast the subject moves across the frame (1.5 ÷ subject speed in px/s, engaging above 50 px/s — a walking subject gets ~1/90s), on every recipe including HDR. Moving subjects stay sharp in low light instead of blurring at 1/8s; the trade is a darker-but-sharp frame, and the finder says so. Panning with the subject is unaffected by design.
+- **Server-updated recipe weights.** The scorer's weights and decision boundaries are served from the server (versioned — first publish 2026-12-26.1) and update without an App Store release. Every payload is validated on the phone, with the bundled weights as fallback, and every scoring run reports the weights version, top features and margin behind its pick.
+- **Fast first run.** Vision models warm up when the camera opens, so the first Auto Optimize lands in ~0.4 s instead of ~7.3 s — the ~6.3 s Vision model load no longer lands on the first shot.
+- **Better night exposures.** Plans no longer solve dark by construction — an underexposure yield lengthens the shutter when ISO is exhausted, bounded by the motion floor — and the verify loop's tolerance tightened from 0.3 to 0.15 EV.
+- **More to shoot with.** 29 recipes, including Everyday, Night and Color Looks packs plus video presets, HSL grading, Video mode and a built-in Edit tab.
+
 [App Store](https://apps.apple.com/app/id6813991381) · [photo.grepawk.com](https://photo.grepawk.com) · [GitHub](https://github.com/yishengjiang99/photo-recipes)
 
 Read: [Recipes to camera settings](https://grepawk.com/blog/protune-recipes-to-camera-settings) · [ProTune 1.4 / Pro](https://grepawk.com/blog/protune-1-4-pro) · [Selfie Auto Optimize](https://grepawk.com/blog/protune-selfie-auto-optimize)

@@ -86,7 +86,7 @@ Read: [18 minutes to 10 seconds](https://grepawk.com/blog/webassembly-video-expo
 
 The AI camera that sets shutter, ISO, and focus for you. Auto Optimize runs a sense → reason → apply → verify loop on the live viewfinder: on-device Vision reads the scene, a recipe scorer picks a field technique, and the app writes shutter, ISO, EV, white balance and focus to the real camera dials. It is not a filter — you still press the shutter. The first pass stays on the phone: no pixels leave the device.
 
-ProTune 2.0 is in testing on TestFlight now:
+ProTune 2.0.2 is live on the App Store now (released December 29, 2026):
 
 - **Subject-motion shutter floor.** Shutter speed is capped by how fast the subject moves across the frame (1.5 ÷ subject speed in px/s, engaging above 50 px/s — a walking subject gets ~1/90s), on every recipe including HDR. Moving subjects stay sharp in low light instead of blurring at 1/8s; the trade is a darker-but-sharp frame, and the finder says so. Panning with the subject is unaffected by design.
 - **Server-updated recipe weights.** The scorer's weights and decision boundaries are served from the server (versioned — first publish 2026-12-26.1) and update without an App Store release. Every payload is validated on the phone, with the bundled weights as fallback, and every scoring run reports the weights version, top features and margin behind its pick.
